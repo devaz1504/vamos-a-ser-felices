@@ -1,35 +1,329 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080706"><title>Una pregunta para ti ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080706">
+<title>Una pregunta para ti ❤️</title>
+
 <style>
-:root{--gold:#e8c66a;--gold2:#a77b27;--black:#080706}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at top,#29200e 0%,#100d08 40%,#050505 100%);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#e8c66a88 1px,transparent 1px);background-size:47px 47px;opacity:.18}
-main{width:min(900px,92%);margin:auto;padding:52px 0 70px;text-align:center;position:relative}.eyebrow{color:var(--gold);letter-spacing:5px;text-transform:uppercase;font:12px Arial,sans-serif}.gold{color:var(--gold);text-shadow:0 0 18px #d9aa4b55}h1{font-size:clamp(2.5rem,8vw,5rem);margin:14px 0}h2{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.2}.intro{color:#e7d9b8;font-size:1.15rem;margin:12px 0 28px}.video-wrap{border:1px solid var(--gold2);padding:8px;border-radius:18px;background:#0b0906;box-shadow:0 0 35px #c69a3c25}video{width:100%;display:block;border-radius:11px;background:#000}.hint{font:12px Arial,sans-serif;color:#cdbb8a;margin:12px 0 0}.letter{display:none;margin:45px auto 0;padding:clamp(24px,5vw,48px);text-align:left;max-width:760px;border:1px solid var(--gold2);border-radius:20px;background:linear-gradient(145deg,#17130c,#090807);box-shadow:0 0 40px #b78a3222;animation:rise .9s ease both}.letter h2{text-align:center;color:var(--gold);margin-top:0}.letter p{font-size:clamp(1.05rem,2.7vw,1.23rem);line-height:1.85;color:#f2ead8}.question{text-align:center!important;color:var(--gold)!important;font-size:clamp(1.5rem,4vw,2.2rem)!important;margin-top:28px}.buttons{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:28px auto 10px;min-height:60px;position:relative}.btn{border:0;border-radius:999px;padding:15px 38px;font-size:1.1rem;font-weight:bold;cursor:pointer;min-width:130px;box-shadow:0 5px 20px #0008}.yes{background:linear-gradient(135deg,#f6df91,#b7862c);color:#160f04}.no{background:#27231c;color:#f4e8cc;border:1px solid #8f7544;transition:left .15s,top .15s}.final{display:none;text-align:center;margin:38px auto 0;padding:35px 20px;border-radius:20px;border:1px solid var(--gold);background:#0b0906;animation:rise .8s ease both}.final h2{color:var(--gold);font-size:clamp(2rem,6vw,3.4rem)}.final p{font-size:1.35rem;line-height:1.6}.heart{font-size:2.5rem;animation:pulse 1s infinite}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}@keyframes pulse{50%{transform:scale(1.18)}}footer{color:#9e8a5d;font:11px Arial,sans-serif;margin-top:45px;letter-spacing:2px}
-</style></head>
-<body><main>
-<div class="eyebrow">Una sorpresa hecha con amor</div><h1 class="gold">Hola, mi amor ❤️</h1><div class="intro">Ven, mira este video...</div>
-<div class="video-wrap"><video id="loveVideo" controls playsinline preload="metadata"><source src="https://drive.google.com/uc?export=download&id=1F9SzUKgS_SiLOHm4vPkdChHG6SHeAKCI" type="video/mp4">Tu navegador no puede reproducir este video.</video></div>
-<div class="hint">Cuando termine el video, tendrás una carta esperándote. ❤️</div>
-<section class="letter" id="letter"><h2>Una carta para ti, mi amor</h2>
-<p>Mi amor, sé que la he regado muy cabrón, pero sinceramente no quiero ni puedo vivir sin ti, mucho menos lejos de ti.</p>
-<p>Simplemente quiero que seas tú el amor de mi vida, la mujer con quien comparta mis días, mis sueños, mis locuras y todos los momentos que todavía nos faltan por vivir.</p>
-<p>Ya te dije que te vas a casar conmigo, ¿cierto? Pues así será. Porque si algo tengo claro es que quiero construir mi futuro contigo.</p>
-<p>No te prometo que todo será perfecto, pero sí quiero luchar por nosotros, aprender de mis errores, cuidarte, respetarte y demostrarte todos los días cuánto te amo. Quiero ser esa persona que te dé tranquilidad, motivos para sonreír y la certeza de que no estás sola.</p>
-<p>Quiero elegirte en los días bonitos y también en los difíciles; abrazarte cuando no haya palabras y seguir haciendo recuerdos contigo. No te pido que olvides nada, solo que me permitas demostrarte con hechos lo que mi corazón siente por ti.</p>
-<p class="question">Y hoy solamente quiero hacerte una pregunta...<br>¿Me darías el honor de ser tu novio? 🥹❤️</p>
-<div class="buttons" id="buttons"><button class="btn yes" id="yes">¡SÍ! ❤️</button><button class="btn no" id="no">No 🙈</button></div>
+:root {
+  --gold: #e8c66a;
+  --gold2: #a77b27;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+  background: radial-gradient(ellipse at top, #29200e, #100d08 40%, #050505);
+  font-family: Georgia, 'Times New Roman', serif;
+  overflow-x: hidden;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(#e8c66a88 1px, transparent 1px);
+  background-size: 47px 47px;
+  opacity: .18;
+}
+
+main {
+  width: min(900px, 92%);
+  margin: auto;
+  padding: 52px 0 70px;
+  text-align: center;
+  position: relative;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font: 12px Arial, sans-serif;
+}
+
+.gold {
+  color: var(--gold);
+  text-shadow: 0 0 18px #d9aa4b55;
+}
+
+h1 { font-size: clamp(2.5rem, 8vw, 5rem); margin: 14px 0; }
+h2 { font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.2; }
+
+.intro {
+  color: #e7d9b8;
+  font-size: 1.15rem;
+  margin: 12px 0 28px;
+}
+
+.video-wrap {
+  border: 1px solid var(--gold2);
+  padding: 8px;
+  border-radius: 18px;
+  background: #0b0906;
+  box-shadow: 0 0 35px #c69a3c25;
+}
+
+.video-wrap iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 0;
+  border-radius: 11px;
+  background: black;
+}
+
+.hint {
+  font: 12px Arial, sans-serif;
+  color: #cdbb8a;
+  margin: 12px 0 0;
+}
+
+.continue {
+  margin-top: 22px;
+  padding: 13px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  background: #21190c;
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.letter {
+  display: none;
+  margin: 45px auto 0;
+  padding: clamp(24px, 5vw, 48px);
+  text-align: left;
+  max-width: 760px;
+  border: 1px solid var(--gold2);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #17130c, #090807);
+  box-shadow: 0 0 40px #b78a3222;
+  animation: rise .9s ease both;
+}
+
+.letter h2 {
+  text-align: center;
+  color: var(--gold);
+  margin-top: 0;
+}
+
+.letter p {
+  font-size: clamp(1.05rem, 2.7vw, 1.23rem);
+  line-height: 1.85;
+  color: #f2ead8;
+}
+
+.question {
+  text-align: center !important;
+  color: var(--gold) !important;
+  font-size: clamp(1.5rem, 4vw, 2.2rem) !important;
+  margin-top: 28px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 28px auto 10px;
+  min-height: 60px;
+  position: relative;
+}
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 38px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  min-width: 130px;
+  box-shadow: 0 5px 20px #0008;
+}
+
+.yes {
+  background: linear-gradient(135deg, #f6df91, #b7862c);
+  color: #160f04;
+}
+
+.no {
+  background: #27231c;
+  color: #f4e8cc;
+  border: 1px solid #8f7544;
+}
+
+.final {
+  display: none;
+  text-align: center;
+  margin: 38px auto 0;
+  padding: 35px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--gold);
+  background: #0b0906;
+  animation: rise .8s ease both;
+}
+
+.final h2 {
+  color: var(--gold);
+  font-size: clamp(2rem, 6vw, 3.4rem);
+}
+
+.final p {
+  font-size: 1.35rem;
+  line-height: 1.6;
+}
+
+.heart {
+  font-size: 2.5rem;
+  animation: pulse 1s infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.18); }
+}
+
+footer {
+  color: #9e8a5d;
+  font: 11px Arial, sans-serif;
+  margin-top: 45px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<div class="eyebrow">Una sorpresa hecha con amor</div>
+
+<h1 class="gold">Hola, mi amor ❤️</h1>
+
+<div class="intro">Ven, mira este video...</div>
+
+<div class="video-wrap">
+  <iframe
+    src="https://drive.google.com/file/d/1F9SzUKgS_SiLOHm4vPkdChHG6SHeAKCI/preview"
+    allow="autoplay; fullscreen"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<div class="hint">
+  Cuando termines de ver el video, toca aquí. ❤️
+</div>
+
+<button class="continue" id="continue">
+  Ya terminé de ver el video ❤️
+</button>
+
+<section class="letter" id="letter">
+
+<h2>Una carta para ti, mi amor</h2>
+
+<p>
+Mi amor, sé que la he regado muy cabrón, pero sinceramente no quiero ni puedo vivir sin ti, mucho menos lejos de ti.
+</p>
+
+<p>
+Simplemente quiero que seas tú el amor de mi vida, la mujer con quien comparta mis días, mis sueños, mis locuras y todos los momentos que todavía nos faltan por vivir.
+</p>
+
+<p>
+Ya te dije que te vas a casar conmigo, ¿cierto? Pues así será. Porque si algo tengo claro es que quiero construir mi futuro contigo.
+</p>
+
+<p>
+No te prometo que todo será perfecto, pero sí quiero luchar por nosotros, aprender de mis errores, cuidarte, respetarte y demostrarte todos los días cuánto te amo. Quiero ser esa persona que te dé tranquilidad, motivos para sonreír y la certeza de que no estás sola.
+</p>
+
+<p>
+Quiero elegirte en los días bonitos y también en los difíciles; abrazarte cuando no haya palabras y seguir haciendo recuerdos contigo. No te pido que olvides nada, solo que me permitas demostrarte con hechos lo que mi corazón siente por ti.
+</p>
+
+<p class="question">
+Y hoy solamente quiero hacerte una pregunta...<br>
+¿Me darías el honor de ser tu novio? 🥹❤️
+</p>
+
+<div class="buttons" id="buttons">
+  <button class="btn yes" id="yes">¡SÍ! ❤️</button>
+  <button class="btn no" id="no">No 🙈</button>
+</div>
+
 </section>
-<section class="final" id="final"><div class="heart">❤️</div><h2>¡EN ESTA Y EN TODAS LAS VIDAS!</h2><p>Te amaré siempre, mi amor.<br>Me encantas demasiado.<br><strong class="gold">¡TE AMO! 😍</strong></p><div class="heart">💕</div></section>
-<footer>CON TODO MI AMOR · PARA TI</footer></main>
+
+<section class="final" id="final">
+  <div class="heart">❤️</div>
+  <h2>¡EN ESTA Y EN TODAS LAS VIDAS!</h2>
+  <p>
+    Te amaré siempre, mi amor.<br>
+    Me encantas demasiado.<br>
+    <strong class="gold">¡TE AMO! 😍</strong>
+  </p>
+  <div class="heart">💕</div>
+</section>
+
+<footer>CON TODO MI AMOR · PARA TI</footer>
+
+</main>
+
 <script>
-const video=document.getElementById('loveVideo'),letter=document.getElementById('letter'),no=document.getElementById('no'),buttons=document.getElementById('buttons');
-video.addEventListener('ended',()=>{letter.style.display='block';letter.scrollIntoView({behavior:'smooth',block:'center'});});
-// También permite abrir la carta si la persona decide saltar el video.
-video.addEventListener('error',()=>console.warn('No se pudo cargar video.mp4'));
-function runAway(){alert('¡Ese no vale, otra vez! Jajaja 😜');const area=buttons.getBoundingClientRect();const maxX=Math.max(0,Math.min(window.innerWidth-150,area.width-135));no.style.position='fixed';no.style.zIndex='10';no.style.left=Math.max(8,Math.random()*maxX)+'px';no.style.top=Math.max(8,Math.random()*(window.innerHeight-75))+'px';}
-no.addEventListener('click',runAway);no.addEventListener('pointerenter',()=>{if(matchMedia('(hover:hover)').matches){no.style.position='relative';no.style.transform=`translate(${Math.random()*160-80}px,${Math.random()*90-45}px)`;}});
-document.getElementById('yes').addEventListener('click',()=>{document.getElementById('final').style.display='block';buttons.style.display='none';no.style.display='none';document.getElementById('final').scrollIntoView({behavior:'smooth',block:'center'});});
-</script></body></html>
+const letter = document.getElementById('letter');
+const no = document.getElementById('no');
+const buttons = document.getElementById('buttons');
+
+document.getElementById('continue').addEventListener('click', () => {
+  letter.style.display = 'block';
+  document.getElementById('continue').style.display = 'none';
+  letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+function runAway() {
+  alert('¡Ese no vale, otra vez! Jajaja 😜');
+
+  no.style.position = 'fixed';
+  no.style.zIndex = '10';
+
+  const maxX = Math.max(8, window.innerWidth - 145);
+  const maxY = Math.max(8, window.innerHeight - 75);
+
+  no.style.left = Math.max(8, Math.random() * maxX) + 'px';
+  no.style.top = Math.max(8, Math.random() * maxY) + 'px';
+}
+
+no.addEventListener('click', runAway);
+
+no.addEventListener('pointerenter', () => {
+  if (matchMedia('(hover:hover)').matches) {
+    no.style.position = 'relative';
+    no.style.transform =
+      `translate(${Math.random()*160-80}px,${Math.random()*90-45}px)`;
+  }
+});
+
+document.getElementById('yes').addEventListener('click', () => {
+  document.getElementById('final').style.display = 'block';
+  buttons.style.display = 'none';
+  document.getElementById('final').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+});
+</script>
+
+</body>
+</html>
